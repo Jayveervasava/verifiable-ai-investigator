@@ -45,3 +45,39 @@ rule-based reasoning.
 - The system produces **verifiable** records; whether evidence is admissible is for a court to decide.
 - Every conclusion lists the record IDs it used and its limitations.
 - All names, companies and FIR numbers in demos are fictional.
+
+
+## Evaluation (Dec 2026)
+
+`python experiments/evaluate.py` writes `experiments/results.json`.
+
+**Fixes in this version:** the web view mapped ledger entries to plan steps by position, so a clean run showed
+half of its entries as "unplanned steps"; it now reads each entry's phase and step number. Web tests use the
+mock backends again (real sample files are only loaded when the real evidence parser is present). 136/136 tests pass.
+
+**Manipulation detection** (100 trials each; share detected):
+
+| Manipulation | Plain SHA-256 chain | HMAC chain | HMAC chain + completeness |
+|---|---|---|---|
+| outsider: edit entry | 100% | 100% | 100% |
+| outsider: delete entry | 100% | 100% | 100% |
+| outsider: insert entry | 100% | 100% | 100% |
+| outsider: reorder entries | 100% | 100% | 100% |
+| outsider: edit + rebuild SHA-256 chain | 0% | 100% | 100% |
+| agent: skip a planned step | 0% | 0% | 100% |
+| agent: add an unplanned step | 0% | 0% | 100% |
+| agent: run steps out of order | 0% | 0% | 100% |
+| agent: change plan mid-run | 0% | 0% | 100% |
+| agent: log result without start | 0% | 0% | 100% |
+| agent: report a step twice | 0% | 0% | 100% |
+| agent: use a different tool | 0% | 0% | 100% |
+| honest run (false alarm) | 0% | 0% | 0% |
+
+A hash chain proves that saved entries were not changed. It cannot see an agent that legitimately writes an
+incomplete or re-ordered record; the committed plan and completeness check catch those.
+
+**Detection on synthetic case FIR-1427** (15,000 log lines, ground truth known): all 22 attack records found
+(recall 1.0); high-confidence findings had precision 1.0 and flagged none of the 3 decoys; low-confidence
+brute-force findings added 220 false records (record precision 0.09 overall).
+
+**Cost:** ~9,754 ledger appends/s; verifying 50,000 entries took 0.16 s.

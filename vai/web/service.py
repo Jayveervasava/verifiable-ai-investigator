@@ -71,7 +71,8 @@ class Service:
         for _cid, _dir in (("FIR-1427-2027", "case_fir_1427"), ("DEMO-PUBLIC-02", "case_public")):
             _real = sorted(str(f) for f in (_repo / _dir).glob("*")
                            if f.is_file() and not f.name.startswith("_") and f.suffix != ".md")
-            if _real:
+            # real files only make sense to the real evidence parser; mock backends (tests) keep the demo data
+            if _real and adapters.backends().using.get("evidence") == "real":
                 paths[_cid] = _real
         self.cases: dict[str, CaseState] = {}
         for cid, meta in demo_data.CASES.items():
@@ -133,18 +134,42 @@ class Service:
             raise ServiceError(409, "Run the investigation first.")
 
     def _map(self, st, ledger, plan):
-        """plan step n -> ledger entry; plus unplanned agent-step entries."""
+        """plan step n -> ledger entry; plus unplanned agent-step entries.
+
+        Fixed Dec 2026: the agent writes a 'plan' entry and a 'before' + 'after' entry per step.
+        The old index-based mapping treated half of a clean run as 'unplanned steps'."""
         entries = ledger.entries()
         ag = [e for e in entries if e.kind == "agent_step"]
         ns = [p["n"] for p in plan]
-        n2e, extras = {}, []
+        payload = {}
         po = getattr(ledger, "payload_of", None)
+        if po:
+            payload = {e.seq: (po(e.seq) or {}) for e in ag}
+        elif hasattr(ledger, "records"):
+            payload = {r["seq"]: (r.get("payload") if isinstance(r.get("payload"), dict) else {}) for r in ledger.records()}
+        n2e, extras, seen = {}, [], {}
         for i, e in enumerate(ag):
-            n = (po(e.seq) or {}).get("n") if po else (ns[i] if i < len(ns) else None)
-            if n in ns and n not in n2e:
-                n2e[n] = e
-            else:
+            p = payload.get(e.seq)
+            if p is None:  # backend without payload access: keep the old one-entry-per-step guess
+                n = ns[i] if i < len(ns) else None
+                if n in ns and n not in n2e:
+                    n2e[n] = e
+                else:
+                    extras.append(e)
+                continue
+            phase, n = p.get("phase"), p.get("n")
+            if phase == "plan":
+                continue
+            if n not in ns:
                 extras.append(e)
+                continue
+            key = (n, phase)
+            if key in seen:  # a second 'before' or 'after' for the same step
+                extras.append(e)
+                continue
+            seen[key] = e
+            if phase == "after" or n not in n2e:
+                n2e[n] = e
         return entries, n2e, extras
 
     def _plan(self, st, ledger):

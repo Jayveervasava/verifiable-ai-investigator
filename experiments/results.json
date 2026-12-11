@@ -1,0 +1,255 @@
+{
+ "E1_detection": {
+  "FIR-1427 (synthetic)": {
+   "events": 15000,
+   "findings": 18,
+   "confidence": {
+    "low": 15,
+    "high": 3
+   },
+   "record_level": {
+    "tp": 22,
+    "fp": 220,
+    "fn": 0,
+    "precision": 0.09090909090909091,
+    "recall": 1.0,
+    "f1": 0.16666666666666669
+   },
+   "record_level_high_conf_only": {
+    "tp": 22,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "decoys_flagged_high_conf": 0,
+   "record_technique_level": {
+    "tp": 22,
+    "fp": 220,
+    "fn": 0,
+    "precision": 0.09090909090909091,
+    "recall": 1.0,
+    "f1": 0.16666666666666669
+   },
+   "technique_level": {
+    "tp": 3,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.75,
+    "recall": 1.0,
+    "f1": 0.8571428571428571
+   },
+   "techniques_predicted": [
+    "T1021",
+    "T1078",
+    "T1110",
+    "T1530"
+   ],
+   "techniques_true": [
+    "T1021",
+    "T1078",
+    "T1530"
+   ],
+   "decoys_flagged": 3,
+   "decoys_total": 3,
+   "baseline_single_event_rules": {
+    "tp": 1,
+    "fp": 1,
+    "fn": 21,
+    "precision": 0.5,
+    "recall": 0.045454545454545456,
+    "f1": 0.08333333333333334
+   },
+   "baseline_ip_pivot": {
+    "tp": 20,
+    "fp": 562,
+    "fn": 2,
+    "precision": 0.03436426116838488,
+    "recall": 0.9090909090909091,
+    "f1": 0.06622516556291391
+   }
+  },
+  "Public-style": {
+   "events": 356,
+   "findings": 16,
+   "confidence": {
+    "high": 6,
+    "medium": 8,
+    "low": 2
+   },
+   "record_level": {
+    "tp": 16,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "record_level_high_conf_only": {
+    "tp": 6,
+    "fp": 0,
+    "fn": 10,
+    "precision": 1.0,
+    "recall": 0.375,
+    "f1": 0.5454545454545454
+   },
+   "decoys_flagged_high_conf": 0,
+   "record_technique_level": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "technique_level": {
+    "tp": 13,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+   },
+   "techniques_predicted": [
+    "T1003",
+    "T1021",
+    "T1053",
+    "T1059",
+    "T1070",
+    "T1098",
+    "T1136",
+    "T1490",
+    "T1543",
+    "T1555",
+    "T1558",
+    "T1562",
+    "T1569"
+   ],
+   "techniques_true": [
+    "T1003",
+    "T1021",
+    "T1053",
+    "T1059",
+    "T1070",
+    "T1098",
+    "T1136",
+    "T1490",
+    "T1543",
+    "T1555",
+    "T1558",
+    "T1562",
+    "T1569"
+   ],
+   "decoys_flagged": 0,
+   "decoys_total": 0,
+   "baseline_single_event_rules": {
+    "tp": 14,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.875,
+    "f1": 0.9333333333333333
+   },
+   "baseline_ip_pivot": {
+    "tp": 7,
+    "fp": 100,
+    "fn": 9,
+    "precision": 0.06542056074766354,
+    "recall": 0.4375,
+    "f1": 0.1138211382113821
+   }
+  }
+ },
+ "E2_manipulation": {
+  "outsider: edit entry": {
+   "plain_sha256_chain": 1.0,
+   "hmac_chain": 1.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "outsider: delete entry": {
+   "plain_sha256_chain": 1.0,
+   "hmac_chain": 1.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "outsider: insert entry": {
+   "plain_sha256_chain": 1.0,
+   "hmac_chain": 1.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "outsider: reorder entries": {
+   "plain_sha256_chain": 1.0,
+   "hmac_chain": 1.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "outsider: edit + rebuild SHA-256 chain": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 1.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "agent: skip a planned step": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "agent: add an unplanned step": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "agent: run steps out of order": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "agent: change plan mid-run": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "agent: log result without start": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "agent: report a step twice": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "agent: use a different tool": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 1.0
+  },
+  "honest run (false alarm)": {
+   "plain_sha256_chain": 0.0,
+   "hmac_chain": 0.0,
+   "hmac_chain_plus_completeness": 0.0
+  }
+ },
+ "E2_trials": 100,
+ "E3_cost": [
+  {
+   "entries": 1000,
+   "append_s": 0.12493718900009299,
+   "append_per_s": 8004.021924963077,
+   "verify_s": 0.003392974000007598,
+   "verify_ok": true
+  },
+  {
+   "entries": 10000,
+   "append_s": 0.9509891039999729,
+   "append_per_s": 10515.367587219258,
+   "verify_s": 0.033477040999969176,
+   "verify_ok": true
+  },
+  {
+   "entries": 50000,
+   "append_s": 5.126122871999996,
+   "append_per_s": 9753.960497730348,
+   "verify_s": 0.16417130199988605,
+   "verify_ok": true
+  }
+ ]
+}
